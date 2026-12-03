@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Clos Benoît · Guilherand-Granges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: élégant et chaleureux, dans l'esprit de la plaquette Valrim
+   IDEA: la plaquette commerciale + la grille des prix du bureau de vente, rendues consultables
+   PICTURE: perspective de la façade rue Pierre Curie, vue aérienne 3D, intérieur et terrasse
+   COLOUR and TYPE: bordeaux de la plaquette, beige, or ; Cormorant Garamond + Jost
+   LAYOUT: visuel plein cadre, bandeau bordeaux avec chiffres clés, grille des lots, financement, prestations, quartier, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f2,#1c0f12);--soft:light-dark(#efe3d6,#2a161a);--ink:light-dark(#2b1418,#f1e7dd);--mute:light-dark(#6e5a58,#bfa9a2);
+--bord:#4b1c22;--bord2:#6a2a31;--gold:#c9a46a;--line:light-dark(#e2d4c4,#3d2328);--ok:light-dark(#2f6b3f,#8fd0a0);--warn:light-dark(#9a5a12,#f0b56e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .45em}
+h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bord);color:#f4e9dc;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:8px max(5vw,16px)}
+nav.top b{font:600 22px "Cormorant Garamond",serif;margin-right:auto;color:var(--gold)}
+nav.top a{text-decoration:none;font-size:15px;padding:8px 0}nav.top a:hover{text-decoration:underline}
+.cta{background:var(--gold);color:#2b1418;border:0;border-radius:999px;padding:12px 24px;font:600 16px Jost;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.adv{border-left:4px solid var(--gold)}.adv .ghost{color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.heroimg{position:relative;height:clamp(260px,46vw,560px);overflow:hidden;background:var(--bord)}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.heroimg small{position:absolute;right:12px;bottom:10px;color:#fff;font-size:12px;opacity:.85;text-shadow:0 1px 3px #000}
+.hero{background:var(--bord);color:#f4e9dc;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(44px,6vw,72px);color:#fff;margin-bottom:.2em}
+.hero .sub{color:var(--gold);font-size:18px;margin:0 0 14px}.hero p{max-width:56ch;opacity:.92}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.keys div{border-top:1px solid rgba(201,164,106,.45);padding:12px 0}
+.keys strong{display:block;font:600 34px "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap;line-height:1.1}.keys span{font-size:14.5px;opacity:.88}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+select,input,textarea{font:16px Jost;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13.5px;border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.lot{cursor:pointer}tr.lot:hover{background:var(--soft)}
+.st{font-size:13.5px;font-weight:600;white-space:nowrap}.st.d{color:var(--ok)}.st.o{color:var(--warn)}.st.v{color:var(--mute)}tr.sold td{color:var(--mute)}tr.sold b{font-weight:500}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14.5px Jost;cursor:pointer;min-height:40px;white-space:nowrap}
+.count{color:var(--mute);font-size:14px}
+.note{font-size:13.5px;color:var(--mute)}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(1080px,96vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(30,10,14,.65)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:26px}
+.planbox{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:62vh;cursor:zoom-in}
+.planbox img{width:100%;max-width:none}.planbox.z{cursor:zoom-out}.planbox.z img{width:220%}
+.rt{width:100%;font-size:15px}.rt td{padding:6px 4px}.rt tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tabs button[aria-pressed=true]{background:var(--bord);color:#fff;border-color:var(--bord)}
+.dlg img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dlg dl,.res dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:12px 0}.dlg dt{color:var(--mute);font-size:14.5px}.dlg dd,.res dd{margin:0;font-weight:500;text-align:right;white-space:nowrap}
+.price{font:600 40px "Cormorant Garamond",serif;white-space:nowrap;color:var(--bord2)}
+:root[data-theme=dark] .price{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
+.x{position:absolute;top:10px;right:10px;z-index:1}
+.soft{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card ul{margin:0;padding-left:18px}.card li{margin:5px 0}
+.pic{border-radius:16px;width:100%;object-fit:cover}
+.res{background:var(--bord);color:#f4e9dc;border-radius:16px;padding:26px}
+.res .big{font:600 clamp(42px,6vw,60px) "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap;line-height:1.1}
+.res dl{font-size:15px}.res dd{font-weight:400}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15.5px;min-height:44px}.chk input{min-height:0;width:20px;height:20px}
+.bar{display:flex;align-items:center;gap:12px;margin:9px 0}.bar span{width:10em;flex:none;font-size:15.5px}.bar i{display:block;height:10px;border-radius:5px;background:var(--gold);flex:none}.bar em{font-style:normal;font-size:14.5px;color:var(--mute);white-space:nowrap}
+.cat{font-size:13.5px;color:var(--bord2);font-weight:600;margin:18px 0 2px}
+:root[data-theme=dark] .cat{color:var(--gold)}
+.aerial{background:var(--bord);color:#f4e9dc}
+.m3d{position:relative;display:block;text-decoration:none}.m3d span{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}.m3d:hover img{filter:brightness(1.06)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li{border-top:4px solid var(--line);padding:12px 14px 0 0}.steps li.done{border-color:var(--bord2)}.steps li.now{border-color:var(--gold)}
+.steps b{display:block;font:600 21px "Cormorant Garamond",serif}.steps small{color:var(--mute);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{margin:.6em 0 0}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}form label{margin-top:12px}
+.ok{background:var(--soft);border-left:4px solid var(--ok);padding:12px 16px;border-radius:8px;display:none}
+footer{background:var(--bord);color:#e9dccf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:900px){.hero,.grid2,.dlg{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps li{padding-bottom:14px}}
+@media(max-width:600px){form .row{grid-template-columns:1fr}nav.top a{font-size:14px}nav.top{gap:0 14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{flex-wrap:wrap;gap:4px 10px}.bar span{width:100%}.res dl{grid-template-columns:minmax(0,1fr) auto}.res dt{overflow-wrap:anywhere}.keys strong{font-size:clamp(24px,7vw,30px);white-space:normal}}
+.heroimg img{animation:zoom 14s ease-out both}@keyframes zoom{from{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroimg img{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Navigation principale">
+  <b>Le Clos Benoît</b>
+  <a href="#lots">Lots &amp; prix</a><a href="#financement">Financement</a><a href="#prestations">Prestations</a><a href="#quartier">Quartier</a><a href="#calendrier">Calendrier</a><a href="#contact">Contact</a><a href="https://arch-i-med.fr/Etude_Valrim/clos_benoit_guilherand/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Maquette 3D ↗</a>
+</nav>
+
+<div class="heroimg"><img src="facade.webp" alt="Perspective de la résidence Le Clos Benoît depuis la rue Pierre Curie" fetchpriority="high"><small>Visuel non contractuel · © Arch-i-med</small></div>
+<header class="band hero" id="programme"><div class="wrap" style="display:contents">
+  <div>
+    <p class="sub">Résidence neuve · 103 rue Pierre Curie, Guilherand-Granges (07)</p>
+    <h1>14 appartements du T2 au T4, entre Rhône et Crussol</h1>
+    <p>Au cœur d’un quartier vivant, à quelques minutes de Valence : des appartements aux 3<sup>e</sup> et 4<sup>e</sup> étages avec de grandes terrasses, ascenseur, garages privatifs et pompe à chaleur individuelle. Conforme RE2020.</p>
+    <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="cta" href="#lots">Voir les lots et les prix</a><a class="cta ghost" href="https://arch-i-med.fr/Etude_Valrim/clos_benoit_guilherand/" target="_blank" rel="noopener">Explorer la maquette 3D ↗</a><a class="cta ghost" href="#contact">Être rappelé</a></p>
+  </div>
+  <div class="keys" id="keys"></div>
+</div></header>
+
+<section class="band" id="lots"><div class="wrap">
+  <h2>Grille des prix</h2>
+  <p>Tous les appartements ont une terrasse. Cliquez sur un lot pour voir son plan, ses surfaces pièce par pièce et simuler votre financement.</p>
+  <div class="filters">
+    <label>Typologie<select id="fType"><option value="">Toutes</option><option>T2</option><option>T3</option><option>T4</option></select></label>
+    <label>Étage<select id="fEt"><option value="">Tous</option><option value="3">3e étage</option><option value="4">4e étage</option></select></label>
+    <label>Statut<select id="fSt"><option value="">Tous</option><option value="d">Disponibles</option><option value="do">Disponibles et sous option</option></select></label>
+    <label>Budget max<select id="fBud"><option value="">Sans limite</option><option value="180000">180 000 €</option><option value="270000">270 000 €</option><option value="365000">365 000 €</option></select></label>
+    <label>Trier par<select id="fSort"><option value="id">N° de lot</option><option value="p">Prix croissant</option><option value="s">Surface décroissante</option><option value="t">Plus grande terrasse</option></select></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th>Lot</th><th>Type</th><th>Étage</th><th class="n">Surface hab.</th><th class="n">Terrasse</th><th class="n">Prix TTC</th><th class="n">Prix / m²</th><th>Statut</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:34px;align-items:start">
+    <div class="card"><h3>Garages fermés</h3><p style="margin:0">15 garages privatifs en rez-de-chaussée (14,7 à 20,9 m²), portail à badge, attente pour borne de recharge. <strong>8 encore disponibles</strong>, de <strong style="white-space:nowrap">16 500 €</strong> à <strong style="white-space:nowrap">17 500 €</strong>.</p></div>
+    <div class="card"><h3>Places de parking</h3><p style="margin:0">4 places extérieures réservées aux T4, toutes disponibles : <strong style="white-space:nowrap">8 000 €</strong> la place.</p></div>
+  </div>
+  <p class="note">Prix TTC, TVA 20 %, vente en l’état futur d’achèvement (VEFA). Zone B1. Grille mise à jour le 3 décembre 2026, susceptible d’évoluer selon les disponibilités.</p>
+  <h3 style="margin-top:44px">Plans de la résidence</h3>
+  <div class="tabs" id="tabs"><button class="btn" data-p="masse" aria-pressed="true">Plan de masse</button><button class="btn" data-p="rdc" aria-pressed="false">Rez-de-chaussée</button><button class="btn" data-p="garages" aria-pressed="false">Garages</button></div>
+  <div class="planbox" id="gbox" style="max-height:80vh"><img id="gPlan" src="plans/masse.webp" alt="Plan de masse de la résidence" loading="lazy"></div>
+  <p class="note">Plans Cheze Architectes du 16/11/2026, cliquez pour zoomer.</p>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div style="position:relative">
+    <button class="btn x" id="close">Fermer</button>
+    <div class="dlg">
+      <div style="grid-column:1/-1;padding-right:80px"><h3 id="dTitle" style="margin:0"></h3><div class="price" id="dPrice"></div></div>
+      <div class="planbox" id="pbox" title="Cliquer pour zoomer"><img id="dPlan" alt=""></div>
+      <p class="note" style="grid-column:1/-1;margin:-12px 0 0">Cliquez sur le plan pour zoomer. <span id="dMore"></span> Cotes approximatives, plan de vente non contractuel.</p>
+      <div><h3 style="font-size:21px">Surfaces pièce par pièce</h3><table class="rt" id="dRooms"></table></div>
+      <div>
+        <dl id="dInfo"></dl>
+        <p style="display:flex;flex-wrap:wrap;gap:10px"><button class="cta" id="dSim">Simuler le financement</button><button class="btn" id="dAsk">Être recontacté pour ce lot</button></p>
+        <p class="note" id="dAdv">Votre conseiller : Gilles Chêne, <span style="white-space:nowrap">06 99 05 12 10</span></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<section class="band soft" id="financement"><div class="wrap">
+  <div class="grid2" style="align-items:start">
+  <div>
+    <h2>Simulez votre mensualité</h2>
+    <p>Dans le neuf, les frais de notaire sont réduits (environ 2 à 3 % du prix, contre 7 à 8 % dans l’ancien), et vous payez au fil de l’avancement du chantier.</p>
+    <div style="display:grid;gap:12px">
+      <label>Appartement<select id="sLot"></select></label>
+      <label class="chk"><input type="checkbox" id="sGar" checked> Ajouter un garage (17 500 €)</label>
+      <label>Apport personnel (€)<input id="sApp" type="number" inputmode="numeric" value="30000" min="0" step="1000"></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label>Taux annuel (%)<input id="sRate" type="number" inputmode="decimal" value="3.2" step="0.05" min="0"></label>
+        <label>Durée<select id="sDur"><option value="15">15 ans</option><option value="20">20 ans</option><option value="25" selected>25 ans</option></select></label>
+      </div>
+    </div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div>Mensualité estimée, hors assurance</div>
+    <div class="big" id="rM"></div>
+    <dl id="rDl"></dl>
+    <p class="note" style="color:#d9c6b8;margin:0">Estimation indicative. Taux, assurance et éligibilité au prêt à taux zéro à confirmer avec votre banque ou un courtier.</p>
+  </div>
+  </div>
+  <h3 style="margin-top:44px">Échéancier des paiements en VEFA</h3>
+  <div id="calls"></div>
+  <p class="note">Pourcentages cumulés maximum du prix fixés par le Code de la construction. Montants calculés pour l’appartement choisi.</p>
+</div></section>
+
+<section class="band" id="prestations"><div class="wrap">
+  <div class="grid2" style="margin-bottom:36px">
+    <div><h2>Prestations de standing</h2><p>Chaque appartement est chauffé et rafraîchi par le sol grâce à sa propre pompe à chaleur. Les terrasses prolongent les pièces de vie vers l’extérieur, avec éclairage, prise étanche et robinet de puisage.</p></div>
+    <img class="pic" src="interieur.webp" alt="Séjour ouvert sur la terrasse" loading="lazy" style="aspect-ratio:16/10">
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Énergie et confort</h3><ul><li>Pompe à chaleur air/eau individuelle (R290) : chauffage, rafraîchissement et eau chaude</li><li>Plancher chauffant et rafraîchissant, thermostat programmable</li><li>Double vitrage faible émissivité à lame d’argon</li><li>Volets roulants électriques</li><li>VMC hygroréglable</li></ul></div>
+    <div class="card"><h3>Finitions</h3><ul><li>Carrelage grès cérame 60×60 cm dans toutes les pièces</li><li>Faïence murale dans les sanitaires et derrière l’évier</li><li>Douche extra-plate 120×90 cm, mitigeur thermostatique, colonne de douche</li><li>Meuble vasque, miroir et luminaire LED</li><li>WC suspendu, sèche-serviettes électrique</li></ul></div>
+    <div class="card"><h3>Résidence</h3><ul><li>Ascenseur</li><li>Interphone vidéo avec appel sur votre téléphone portable</li><li>Fibre optique</li><li>Garages fermés avec badge et attente pour recharge de véhicule électrique</li><li>Espaces verts engazonnés</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band aerial" id="quartier"><div class="wrap grid2">
+  <a class="m3d" href="https://arch-i-med.fr/Etude_Valrim/clos_benoit_guilherand/" target="_blank" rel="noopener" aria-label="Ouvrir la maquette 3D interactive dans un nouvel onglet"><img src="vue-aerienne.webp" alt="Vue aérienne 3D de la résidence Le Clos Benoît" loading="lazy"><span class="cta">Faire pivoter la maquette 3D ↗</span></a>
+  <div>
+    <h2 style="color:#fff">Douceur de vivre entre Rhône et Crussol</h2>
+    <p>Les berges aménagées du Rhône et la Voie Bleue à 200 m, les commerces et la clinique au pied de la résidence, Valence de l’autre côté du pont. La résidence porte le nom de l’ancienne mairie du quartier et voisine un pôle santé et des logements pour seniors.</p>
+    <div id="dist"></div>
+  </div>
+</div></section>
+
+<section class="band" id="calendrier"><div class="wrap">
+  <h2>Calendrier</h2>
+  <ol class="steps">
+    <li class="done"><b>Lancement commercial</b><small>24 novembre 2026</small></li>
+    <li class="now"><b>Réservations</b><small>En cours</small></li>
+    <li><b>Acte authentique</b><small>Chez Maître Doris Marcarian-Hulin, Guilherand-Granges</small></li>
+    <li><b>Construction</b><small>Appels de fonds selon l’avancement</small></li>
+    <li><b>Livraison</b><small>Prévue au 1er trimestre 2029</small></li>
+  </ol>
+  <h3 style="margin-top:46px">Questions fréquentes</h3>
+  <details><summary>Comment se passe un achat en VEFA ?</summary><p>Vous signez d’abord un contrat de réservation avec un dépôt de garantie, puis l’acte de vente chez le notaire. Vous payez ensuite par étapes au fil du chantier, jusqu’à la remise des clés.</p></details>
+  <details><summary>Ai-je un délai de rétractation ?</summary><p>Oui : 10 jours à compter de la réception du contrat de réservation signé.</p></details>
+  <details><summary>Quelles garanties dans le neuf ?</summary><p>Garantie financière d’achèvement, garantie de parfait achèvement (1 an), garantie de bon fonctionnement (2 ans) et garantie décennale (10 ans). Les travaux sont suivis par un bureau de contrôle.</p></details>
+  <details><summary>Puis-je modifier le plan ou les finitions ?</summary><p>Les finitions se choisissent dans la gamme proposée. Toute modification du plan doit être validée par le maître d’œuvre ; les frais d’étude sont alors à la charge de l’acquéreur.</p></details>
+  <details><summary>La cuisine est-elle équipée ?</summary><p>La cuisine est livrée avec les attentes d’eau et d’évacuation, ainsi que les branchements lave-linge et lave-vaisselle, pour un aménagement à votre goût.</p></details>
+  <details><summary>Suis-je éligible au prêt à taux zéro ?</summary><p>Le programme est situé en zone B1. L’éligibilité dépend de vos revenus et de la composition de votre foyer : nous vérifions votre situation gratuitement.</p></details>
+</div></section>
+
+<section class="band soft" id="contact"><div class="wrap grid2" style="align-items:start">
+  <div>
+    <h2>Parlons de votre projet</h2>
+    <div class="card adv">
+      <p class="cat" style="margin:0">Votre conseiller</p>
+      <h3 style="margin:.15em 0 .1em">Gilles Chêne</h3>
+      <p style="margin:0 0 14px;color:var(--mute)">Conseiller commercial VEFA</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><a class="cta" href="tel:+33699051210">06 99 05 12 10</a><a class="cta ghost" href="mailto:gchene@groupe-valrim.fr">Écrire un e-mail</a></p>
+      <p style="margin:12px 0 0">gchene@groupe-valrim.fr</p>
+    </div>
+    <p style="margin-top:22px"><strong>L’Immobilière Valrim</strong><br>24, rue Balzac, 26000 Valence<br><span style="white-space:nowrap">04 75 44 04 77</span> · contact@groupe-valrim.com<br><a href="https://www.valrim-immobilier.com">www.valrim-immobilier.com</a></p>
+  </div>
+  <form id="form" class="card" novalidate>
+    <h3 style="margin-top:0">Être rappelé par Gilles Chêne</h3>
+    <div class="row"><label>Nom<input id="fn" autocomplete="name"></label><label>Téléphone<input id="fp" type="tel" autocomplete="tel"></label></div>
+    <label>E-mail<input id="fe" type="email" autocomplete="email"></label>
+    <label>Lot ou typologie recherchée<input id="fl" placeholder="ex. A302 ou T3 avec grande terrasse"></label>
+    <label>Message<textarea id="fm" rows="3"></textarea></label>
+    <p><button class="cta" type="submit">Demander à être rappelé</button></p>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>Le Clos Benoît · 103 rue Pierre Curie, 07500 Guilherand-Granges<br>Promoteur : L’Immobilière Valrim · Architecte : Cabinet Jean-Christian Chèze</div>
+  <div>Visuels non contractuels destinés à exprimer une intention architecturale d’ensemble, susceptibles d’adaptations. © Arch-i-med</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const m2=n=>n.toFixed(2).replace('.',',')+' m²';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Grille mise à jour le 03/12/2026 : lot, type, surface habitable, terrasse, prix TTC, statut
+const L=[["A301","T4",91.67,66.01,355300,"d"],["A302","T3",67.58,55.7,248700,"d"],["A303","T2",40.98,26.77,160800,"o"],["A304","T3",70.93,68.34,261000,"d"],["A305","T4",90.13,60.1,363700,"d"],["A306","T2",41.72,26.66,170500,"d"],["A307","T2",45.96,22.05,181100,"d"],
+["A401","T4",92.13,28.16,362000,"v"],["A402","T3",67.55,39.98,256600,"v"],["A403","T2",41.01,15.14,166900,"o"],["A404","T3",71.09,51.52,269600,"o"],["A405","T4",91.1,35,375200,"d"],["A406","T2",41.71,18.21,176500,"d"],["A407","T2",46.11,14.09,187700,"o"]]
+.map(a=>({id:a[0],t:a[1],e:+a[0][1],s:a[2],x:a[3],p:a[4],st:a[5]}));
+const ST={d:"Disponible",o:"Sous option",v:"Vendu"};
+const R={"A402": {"rooms": [["chambre 1", 11.93], ["chambre 2", 10.79], ["dgt", 4.65], ["hall", 5.98], ["sde", 4.05], ["séjour cuisine", 27.79], ["wc", 2.36]], "ext": [["terrasse", 39.98]]}, "A405": {"rooms": [["chambre 1", 12.3], ["chambre 2", 9.86], ["chambre 3", 11.81], ["dgt", 6.45], ["hall", 3.85], ["sde", 7.62], ["séjour cuisine", 36.34], ["wc", 2.87]], "ext": [["terrasse", 35.0]]}, "A303": {"rooms": [["chambre", 12.01], ["hall", 3.53], ["sde", 5.07], ["séjour cuisine", 20.37]], "ext": [["terrasse", 26.77]]}, "A404": {"rooms": [["chambre 1", 12.07], ["chambre 2", 9.38], ["dgt", 3.77], ["hall", 2.95], ["sde", 4.48], ["séjour cuisine", 34.65], ["wc", 3.79]], "ext": [["terrasse", 51.52]]}, "A403": {"rooms": [["chambre", 11.86], ["hall", 3.46], ["sde", 5.23], ["séjour cuisine", 20.46]], "ext": [["terrasse", 15.14]]}, "A406": {"rooms": [["chambre", 11.49], ["hall", 4.31], ["sde", 4.71], ["séjour cuisine", 21.2]], "ext": [["terrasse", 18.21]]}, "A401": {"rooms": [["chambre 1", 11.44], ["chambre 2", 10.84], ["chambre 3", 12.38], ["dgt", 2.65], ["hall dgt", 8.3], ["sde", 7.84], ["séjour cuisine", 36.18], ["wc", 2.5]], "ext": [["terrasse", 28.16]]}, "A407": {"rooms": [["chambre", 12.44], ["hall", 4.42], ["sde", 5.02], ["séjour cuisine", 24.23]], "ext": [["terrasse", 14.09]]}, "A301": {"rooms": [["chambre 1", 11.44], ["chambre 2", 10.44], ["chambre 3", 12.38], ["dgt", 2.71], ["hall dgt", 8.23], ["sde", 7.79], ["séjour cuisine", 36.18], ["wc", 2.5]], "ext": [["terrasse 1", 53.2], ["terrasse 2", 12.81]]}, "A306": {"rooms": [["chambre", 11.49], ["hall", 4.32], ["sde", 4.71], ["séjour cuisine", 21.2]], "ext": [["terrasse", 26.66]]}, "A307": {"rooms": [["chambre", 12.6], ["hall", 4.37], ["sde", 4.87], ["séjour cuisine", 24.12]], "ext": [["terrasse", 22.05]]}, "A302": {"rooms": [["chambre 1", 11.93], ["chambre 2", 10.76], ["dgt", 4.65], ["hall", 5.98], ["sde", 4.05], ["séjour cuisine", 27.85], ["wc", 2.36]], "ext": [["terrasse", 55.7]]}, "A304": {"rooms": [["chambre 1", 12.07], ["chambre 2", 9.38], ["dgt", 3.77], ["hall", 2.95], ["sde", 4.48], ["séjour cuisine", 34.49], ["wc", 3.79]], "ext": [["terrasse", 68.34]]}, "A305": {"rooms": [["chambre 1", 11.58], ["chambre 2", 10.0], ["chambre 3", 11.74], ["dgt", 5.99], ["hall", 6.47], ["sde", 7.52], ["séjour cuisine", 33.96], ["wc", 2.87]], "ext": [["terrasse", 60.1]]}};
+const RN={'sde':'Salle d’eau','dgt':'Dégagement','wc':'WC','hall':'Entrée','hall dgt':'Entrée et dégagement','séjour cuisine':'Séjour-cuisine','chambre':'Chambre','terrasse':'Terrasse'};
+const rn=n=>RN[n]||n.replace(/^(chambre|terrasse) (\d)/,(m,a,b)=>a[0].toUpperCase()+a.slice(1)+' '+b);
+const ROOMS={T2:"Séjour-cuisine, 1 chambre, salle d’eau",T3:"Séjour-cuisine, 2 chambres, salle d’eau, WC séparé",T4:"Séjour-cuisine, 3 chambres, salle d’eau, WC séparé"};
+const GAR=17500;
+
+const av=L.filter(l=>l.st==='d');
+$('#keys').innerHTML=[[`${av.length} / 14`,`appartements disponibles · ${L.filter(l=>l.st==='o').length} sous option`],["dès "+eur(Math.min(...av.map(l=>l.p))),"T2 avec terrasse"],["14 à 68 m²","de terrasse par logement"],["T1 2029","livraison prévue"]].map(k=>`<div><strong>${k[0]}</strong><span>${k[1]}</span></div>`).join('');
+
+function render(){
+ const t=$('#fType').value,e=$('#fEt').value,sf=$('#fSt').value,b=+$('#fBud').value||1e9,so=$('#fSort').value;
+ const r=L.filter(l=>(!t||l.t===t)&&(!e||l.e==e)&&l.p<=b&&(!sf||sf.includes(l.st)));
+ r.sort(so==='p'?(a,b)=>a.p-b.p:so==='s'?(a,b)=>b.s-a.s:so==='t'?(a,b)=>b.x-a.x:(a,b)=>a.id.localeCompare(b.id));
+ $('#count').textContent=r.length+' lot'+(r.length>1?'s':'');
+ $('#tbl tbody').innerHTML=r.length?r.map(l=>`<tr class="lot${l.st==='v'?' sold':''}" data-id="${l.id}" tabindex="0"><td><b>${l.id}</b></td><td>${l.t}</td><td>${l.e}e</td><td class="n">${m2(l.s)}</td><td class="n">${m2(l.x)}</td><td class="n"><b>${eur(l.p)}</b></td><td class="n">${eur(l.p/l.s)}</td><td><span class="st ${l.st}">${ST[l.st]}</span></td><td><button class="btn" data-id="${l.id}">Détails</button></td></tr>`).join(''):'<tr><td colspan="9">Aucun lot ne correspond. Élargissez le budget ou la typologie.</td></tr>';
+}
+['#fType','#fEt','#fSt','#fBud','#fSort'].forEach(s=>$(s).addEventListener('change',render));
+
+let cur=null;
+function open(id){cur=L.find(l=>l.id===id);if(!cur)return;
+ $('#dTitle').textContent=`Lot ${cur.id} · ${cur.t} · ${cur.e}e étage`;
+ $('#dPrice').textContent=eur(cur.p);
+ const rr=R[cur.id];
+ $('#dPlan').src='plans/'+cur.id+'.webp';$('#dPlan').alt='Plan de vente du lot '+cur.id;$('#pbox').classList.remove('z');
+ $('#dMore').innerHTML=['A301','A305','A405'].includes(cur.id)?'<a href="plans/'+cur.id+'-ensemble.webp" target="_blank" rel="noopener">Voir le plan d’ensemble avec la terrasse</a>.':'';
+ $('#dRooms').innerHTML=rr.rooms.map(r=>`<tr><td>${esc(rn(r[0]))}</td><td class="n">${m2(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>Surface habitable</td><td class="n">${m2(cur.s)}</td></tr>`+rr.ext.map(r=>`<tr><td>${esc(rn(r[0]))}</td><td class="n">${m2(r[1])}</td></tr>`).join('');
+ $('#dInfo').innerHTML=[["Composition",ROOMS[cur.t]],["Prix au m² habitable",eur(cur.p/cur.s)],["Avec un garage",eur(cur.p+GAR)],["Frais de notaire estimés",'≈ '+eur(cur.p*.025)],["Statut",ST[cur.st]]].map(d=>`<dt>${d[0]}</dt><dd style="${d[0]==='Composition'?'white-space:normal;text-align:right':''}">${d[1]}</dd>`).join('');
+ $('#dSim').hidden=$('#dAsk').hidden=cur.st==='v';
+ $('#dlg').showModal();}
+$('#tbl').addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)open(t.dataset.id)});
+$('#tbl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id)open(e.target.dataset.id)});
+['#pbox','#gbox'].forEach(s=>$(s).addEventListener('click',e=>e.currentTarget.classList.toggle('z')));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gPlan').src='plans/'+b.dataset.p+'.webp';$('#gPlan').alt=b.textContent;$('#gbox').classList.remove('z')});
+$('#close').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+$('#dSim').addEventListener('click',()=>{if(cur.st==='v')return;$('#sLot').value=cur.id;sim();$('#dlg').close();location.hash='financement'});
+$('#dAsk').addEventListener('click',()=>{$('#fl').value=`Lot ${cur.id} (${cur.t}, ${cur.e}e étage)`;$('#dlg').close();location.hash='contact';setTimeout(()=>$('#fn').focus(),400)});
+
+$('#sLot').innerHTML=L.filter(l=>l.st!=='v').map(l=>`<option value="${l.id}">${l.id} · ${l.t} · ${m2(l.s)} · ${eur(l.p)}</option>`).join('');
+$('#sLot').value='A302';
+const CALLS=[["Achèvement des fondations",35],["Mise hors d’eau",70],["Achèvement des travaux",95],["Remise des clés",100]];
+function sim(){
+ const l=L.find(x=>x.id===$('#sLot').value),g=$('#sGar').checked?GAR:0,price=l.p+g;
+ const ap=Math.max(0,+$('#sApp').value||0),r=(+$('#sRate').value||0)/1200,n=+$('#sDur').value*12;
+ const not=price*.025,K=Math.max(0,price+not-ap),m=K?(r?K*r/(1-Math.pow(1+r,-n)):K/n):0;
+ $('#rM').textContent=eur(m)+' / mois';
+ $('#rDl').innerHTML=[["Appartement "+l.id,eur(l.p)],...(g?[["Garage",eur(g)]]:[]),["Frais de notaire (≈ 2,5 %)",eur(not)],["Apport",'− '+eur(ap)],["Montant emprunté",eur(K)],["Coût des intérêts",eur(m*n-K)],["Revenus nets conseillés",eur(m/.35)+' / mois']].map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
+ let prev=0;$('#calls').innerHTML=CALLS.map(c=>{const a=price*(c[1]-prev)/100;prev=c[1];return `<div class="bar"><span>${c[0]}</span><i style="width:${c[1]*.45}%"></i><em>${c[1]} % · ${eur(a)}</em></div>`}).join('');
+}
+['#sLot','#sGar','#sApp','#sRate','#sDur'].forEach(s=>$(s).addEventListener('input',sim));
+
+const D=[["Au quotidien",[["Commerces",200],["Clinique Pasteur",200],["Arrêt de bus",200],["Cinéma Agora",650],["Médiathèque",1000]]],["Nature",[["Berges du Rhône",200],["Parc Clemenceau",650],["Parc Jouvet, Valence",1000]]],["Accès",[["Gare de Valence",1500],["Autoroute A7",5000]]]];
+$('#dist').innerHTML=D.map(g=>`<div class="cat" style="color:var(--gold)">${g[0]}</div>`+g[1].map(d=>`<div class="bar"><span>${d[0]}</span><i style="width:${Math.max(3,Math.log10(d[1]/100)*28)}%"></i><em style="color:#d9c6b8">${d[1]<1000?d[1]+' m':(d[1]/1000).toLocaleString('fr-FR')+' km'}</em></div>`).join('')).join('')+'<p class="note" style="color:#d9c6b8;margin-top:14px">Romans 40 min · Montélimar 1 h · Lyon 1 h 15</p>';
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();const ok=$('#ok');ok.style.display='block';
+ const name=$('#fn').value.trim(),mail=$('#fe').value.trim(),tel=$('#fp').value.trim();
+ if(!name||!(mail||tel)){ok.style.borderColor='var(--warn)';ok.textContent='Indiquez votre nom et un e-mail ou un téléphone.';return}
+ const body=`Nom : ${name}\nTéléphone : ${tel}\nE-mail : ${mail}\nIntérêt : ${$('#fl').value}\n\n${$('#fm').value}`;
+ const href='mailto:gchene@groupe-valrim.fr?cc=contact@groupe-valrim.com&subject='+encodeURIComponent('Le Clos Benoît – demande de renseignements')+'&body='+encodeURIComponent(body);
+ ok.style.borderColor='var(--ok)';
+ ok.innerHTML=`Votre demande est prête. <a href="${esc(href)}">Ouvrir dans ma messagerie</a>, ou appelez Gilles Chêne au <span style="white-space:nowrap">06 99 05 12 10</span>.`;});
+
+render();sim();
+}
+</script>
+</body>
+</html>
